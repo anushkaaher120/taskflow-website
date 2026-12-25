@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow is a simple, interactive task planner that helps you stay focused and organized.">
+  <title>TaskFlow — Plan your day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark">✓</span><span>taskflow</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Task filters">
+        <button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span> All tasks <span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-item" data-filter="active"><span class="nav-icon">◷</span> In progress</button>
+        <button class="nav-item" data-filter="completed"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><span class="tip-spark">✦</span><strong>A little progress<br>each day adds up.</strong><p>Keep showing up. You've got this!</p></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>My workspace</strong><small>Personal planner</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>My tasks</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
+          <div class="mini-avatar">A</div>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1>Make today <span>count.</span></h1>
+          <p class="welcome-copy">A clear plan makes room for great things. What would you like to get done?</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="art-circle"></div><div class="art-card"><span>✦</span><b>Focus</b><small>on what matters</small></div><div class="art-check">✓</div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task summary">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▦</span></div><strong id="totalStat">0</strong><small>Everything on your list</small></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon orange">◷</span></div><strong id="activeStat">0</strong><small>One step at a time</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedStat">0</strong><small>Look how far you've come</small></article>
+        <article class="stat-card progress-card"><div class="stat-top"><span>Daily progress</span><span class="progress-percent" id="progressPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressText">Let's get started!</small></article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Your tasks</h2></div><button class="text-button" id="clearCompleted">Clear completed</button></div>
+        <form class="task-form" id="taskForm">
+          <label class="sr-only" for="taskInput">Enter a task</label>
+          <span class="input-plus">＋</span>
+          <input id="taskInput" type="text" maxlength="100" placeholder="Add a new task..." autocomplete="off" required>
+          <select id="priorityInput" aria-label="Task priority"><option value="normal">Normal</option><option value="high">High priority</option><option value="low">Low priority</option></select>
+          <button class="add-button" type="submit">Add task <span>＋</span></button>
+        </form>
+        <div class="list-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter tasks">
+            <button class="filter-pill selected" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="active">In progress</button>
+            <button class="filter-pill" data-filter="completed">Completed</button>
+          </div>
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label>
+        </div>
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">✦</div><strong>No tasks here yet</strong><p>Add a task above and make your day count.</p></div>
+        <footer class="panel-footer"><span id="taskSummary">0 tasks</span><span>Made for focused days <b>✦</b></span></footer>
+      </section>
+      <footer class="page-footer">© 2026 TaskFlow <span>Simple plans. Meaningful progress.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
